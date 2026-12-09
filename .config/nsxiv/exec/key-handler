@@ -15,25 +15,29 @@ set -f
 
 while read -r file; do
     case "$1" in
-        "C-d")
-            SAVEIFS=$IFS
-            IFS=$(printf "\n\b")
-            for f in $file; do
-                trash-put "$f"
-            done
-            IFS=$SAVEIFS
-            ;;
-        "C-r")
-            convert -rotate 90 "$file" "$file"
-            ;;
-        "C-R")
-            convert -rotate -90 "$file" "$file"
-            ;;
-        "C-w")
-            setWallpaper.sh "$file"
-            ;;
-        "C-y")
+    "C-d")
+        SAVEIFS=$IFS
+        IFS=$(printf "\n\b")
+        for f in $file; do
+            trash-put "$f"
+        done
+        IFS=$SAVEIFS
+        ;;
+    "C-r")
+        convert -rotate 90 "$file" "$file"
+        ;;
+    "C-R")
+        convert -rotate -90 "$file" "$file"
+        ;;
+    "C-w")
+        setWallpaper.sh "$file"
+        ;;
+    "C-y")
+        if [ -n "$WAYLAND_DISPLAY" ]; then
+            printf "%s" "$file" | wl-copy
+        else
             printf "%s" "$file" | xclip -selection clipboard
-            ;;
+        fi
+        ;;
     esac
 done
