@@ -109,16 +109,20 @@ alias df="df -Th --total | sort -k 3 -h"
 
 alias su="su -m"
 
+# transende translated as one sentance
+# transende --play translated and play
+# transende --play -- - dashes work in translated text
 transpair()
 {
-    local src="$1"
-    local dst="$2"
-
+    local src="$1" dst="$2"
     eval "
-  trans${src}${dst}() {
-    trans :${dst} -s ${src} \"\$*\"
-  }
-  "
+    trans${src}${dst}() {
+        local -a opts
+        while [[ \$1 == -* && \$1 != -- ]]; do opts+=(\"\$1\"); shift; done
+        [[ \$1 == -- ]] && shift
+        trans :${dst} -s ${src} \"\${opts[@]}\" \"\$*\"
+    }
+    "
 }
 transpair de en
 transpair en de
