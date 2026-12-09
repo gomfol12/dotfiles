@@ -53,16 +53,6 @@ local profiles = {
             },
         },
     },
-    {
-        monitors = {
-            {
-                output = "DP-4",
-                mode = "highres",
-                position = "auto",
-                scale = 1,
-            },
-        },
-    },
 }
 
 monitor_profile.add_profiles(profiles)
