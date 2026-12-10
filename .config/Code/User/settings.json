@@ -36,11 +36,17 @@
     "workbench.colorTheme": "Dark Modern",
     "stm32cube-ide-core.enableTelemetry": false,
     "cmake.environment": {
-        "PATH": "/home/marek/.vscode/extensions/stmicroelectronics.stm32cube-ide-build-cmake-1.47.0-linux-x64/resources/cube-cmake/linux/x86_64:/home/marek/.vscode/extensions/stmicroelectronics.stm32cube-ide-core-1.5.0-linux-x64/resources/binaries/linux/x86_64:${env.PATH}"
+        "PATH": "/home/marek/.vscode/extensions/stmicroelectronics.stm32cube-ide-core-1.6.0-linux-x64/resources/binaries/linux/x86_64:/home/marek/.vscode/extensions/stmicroelectronics.stm32cube-ide-build-cmake-1.48.0-linux-x64/resources/cube-cmake/linux/x86_64:${env.PATH}"
     },
     "debug.allowBreakpointsEverywhere": true,
     "stm32cube-ide-clangd.detectExtensionConflicts": false,
     "stm32cube-ide-build-cmake.ignoreCubeProjectDiscovery": true,
     "python.analysis.typeCheckingMode": "strict",
-    "cmake.showConfigureWithDebuggerNotification": false
+    "cmake.showConfigureWithDebuggerNotification": false,
+    "memory-inspector.debugTypes": [
+        "stgdbtarget",
+        "stlinkgdbtarget",
+        "jlinkgdbtarget"
+    ],
+    "telemetry.telemetryLevel": "all"
 }
