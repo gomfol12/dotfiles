@@ -23,7 +23,7 @@ vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 
 -- ========== General ========== --
-vim.keymap.set("n", "Q", "<nop>", { desc = "Disable ex mode" })
+-- vim.keymap.set("n", "Q", "<nop>", { desc = "Disable ex mode" })
 
 -- disable search highlighting until the next search
 vim.keymap.set("n", "<CR>", function()
@@ -86,6 +86,25 @@ vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagn
 -- magic
 vim.keymap.set("n", "/", "/\\v", { noremap = true })
 vim.keymap.set("n", "?", "?\\v", { noremap = true })
+
+-- multicursor
+vim.keymap.set("n", "<c-q>", function()
+    local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+    vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end)
+
+vim.keymap.set("n", "q-", function()
+    vim.cmd("normal! 1q=")
+    vim.api.nvim_create_autocmd("CmdAtom", {
+        callback = function(ev)
+            if ev.data.lhs == "q-" then
+                return -- Skip the mapping itself.
+            end
+            vim.cmd("normal! 2q=")
+            return true -- Delete the handler.
+        end,
+    })
+end)
 
 -- ========== window, tabs, ... ========== --
 -- window navigation

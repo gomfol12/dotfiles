@@ -20,4 +20,4 @@ end
 
 vim.opt.spell = true
 vim.opt.spelllang = { "de_de", "en_us" }
-vim.opt.spellsuggest = { "best", 10 }
+--vim.opt.spellsuggest = { "best", 10 }
