@@ -316,6 +316,12 @@ cmd pdfmerge ${{
 cmd on-quit ${{
     # save last directory
     echo "$PWD" > "/tmp/lf_last_dir_$UID"
+
+    if [ "$TERM" = "xterm-kitty" ]; then
+        : > "$LF_PREVIEW_STATE_DIR/quit" || exit 1
+        exec 9>"$LF_PREVIEW_STATE_DIR/lock" || exit 1
+        flock -x 9 || exit 1
+    fi
 }}
 
 # key bindings

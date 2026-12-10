@@ -18,6 +18,14 @@ cache()
     fi
 }
 
+if [ "$TERM" = "xterm-kitty" ]; then
+    exec 9>"$LF_PREVIEW_STATE_DIR/lock" || exit 1
+    flock -x 9 || exit 1
+    if [ -e "$LF_PREVIEW_STATE_DIR/quit" ]; then
+        exit 1
+    fi
+fi
+
 file="$1"
 shift
 
