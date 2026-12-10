@@ -6,5 +6,5 @@ elif [ "$TERM" = "xterm-kitty" ]; then
         printf "kitty not found\n"
         exit 1
     fi
-    exec kitten icat --clear --stdin no --transfer-mode memory </dev/null >/dev/tty
+    exec kitten icat --clear --stdin no --transfer-mode stream </dev/null >/dev/tty
 fi
