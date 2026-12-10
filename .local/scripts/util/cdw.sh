@@ -297,6 +297,7 @@ END {
                 newdir="$(cat "$last_dir_file")"
                 if [ -d "$newdir" ]; then
                     target="$newdir"
+                    \cd "$newdir" || return 1
                 fi
             fi
         fi
