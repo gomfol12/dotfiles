@@ -51,8 +51,16 @@ BarBox {
                         Audio.toggleMute();
                     }
                 }
+            }
+
+            WheelHandler {
+                target: null
+                acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+
                 onWheel: wheel => {
-                    const delta = (wheel.angleDelta.y / 120) * 0.05;
+                    const isMouseWheel = point.device.deviceType === PointerDevice.Mouse;
+                    const direction = isMouseWheel ? 1 : -1;
+                    const delta = (wheel.angleDelta.y / 120) * 0.05 * direction;
                     Audio.setVolume(Math.max(0, Math.min(1, Audio.volume - delta)));
                 }
             }
