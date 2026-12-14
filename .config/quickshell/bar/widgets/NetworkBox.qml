@@ -20,7 +20,7 @@ BarBox {
 
     property bool showDetails: false
 
-    implicitWidth: networkBox.implicitWidth + 16
+    implicitWidth: networkBox.implicitWidth + Config.widget.horizontalPadding * 2
     implicitHeight: networkBox.implicitHeight
 
     Item {
@@ -34,7 +34,7 @@ BarBox {
             id: networkText
 
             IconImage {
-                implicitSize: 14
+                implicitSize: Config.network.iconSize
                 source: Qt.resolvedUrl(`${Quickshell.shellDir}/icons/arrow-down-to-line`)
                 opacity: root.downloadSpeed > 0 ? 1 : 0.5
             }
@@ -46,7 +46,7 @@ BarBox {
             }
 
             IconImage {
-                implicitSize: 14
+                implicitSize: Config.network.iconSize
                 source: Qt.resolvedUrl(`${Quickshell.shellDir}/icons/arrow-up-from-line`)
                 opacity: root.uploadSpeed > 0 ? 1 : 0.5
             }

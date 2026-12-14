@@ -10,25 +10,39 @@ PopupWindow {
 
     required property var menuHandle
     required property Item anchorItem
+    required property var anchorWindow
     required property var rootClose
     property string placement: "right"   // "right" | "left" | "below"
     property string side: "right"        // decided once at the top, passed down unchanged
-
-    anchor.item: anchorItem
-    anchor.edges: placement === "below" ? (Edges.Bottom | Edges.Left) : placement === "right" ? (Edges.Top | Edges.Left) : (Edges.Top | Edges.Right)
-    anchor.gravity: placement === "left" ? (Edges.Bottom | Edges.Left) : (Edges.Bottom | Edges.Right)
-    anchor.adjustment: PopupAdjustment.Flip | PopupAdjustment.Slide
+    property real cursorX: 0
 
     property var childEntry: null
     property var childLevel: null
+    property bool anchorReady: false
 
-    readonly property int levelWidth: 220
+    readonly property int levelWidth: Config.systray.menuWidth
 
     implicitWidth: levelWidth
-    implicitHeight: column.implicitHeight + 8
-    visible: true
+    implicitHeight: column.implicitHeight + Config.systray.menuExtraHeight
+    visible: anchorReady
     grabFocus: true
     color: "transparent"
+
+    Component.onCompleted: {
+        if (placement === "below") {
+            anchor.window = anchorWindow;
+            anchor.edges = Edges.Top | Edges.Left;
+            anchor.gravity = Edges.Bottom | Edges.Right;
+            anchor.rect.x = Config.popupLeftForCursor(cursorX, implicitWidth, anchorWindow.width);
+            anchor.rect.y = anchorWindow.height + Config.popup.barGap;
+        } else {
+            anchor.item = anchorItem;
+            anchor.edges = placement === "right" ? (Edges.Top | Edges.Left) : (Edges.Top | Edges.Right);
+            anchor.gravity = placement === "left" ? (Edges.Bottom | Edges.Left) : (Edges.Bottom | Edges.Right);
+        }
+        anchor.adjustment = placement === "below" ? PopupAdjustment.Slide : PopupAdjustment.Flip | PopupAdjustment.Slide;
+        anchorReady = true;
+    }
 
     onClosed: {
         closeChild();
@@ -66,8 +80,10 @@ PopupWindow {
                 level.childLevel = comp.createObject(level, {
                     menuHandle: entry,
                     anchorItem: marker,
+                    anchorWindow: level.anchorWindow,
                     rootClose: level.rootClose,
                     side: level.side,
+                    cursorX: level.cursorX,
                     placement: level.side
                 });
             } else {
@@ -90,8 +106,8 @@ PopupWindow {
         Column {
             id: column
             anchors.fill: parent
-            anchors.margins: 4
-            spacing: 2
+            anchors.margins: Config.systray.menuPadding
+            spacing: Config.systray.menuSpacing
 
             Repeater {
                 model: opener.children
@@ -105,7 +121,7 @@ PopupWindow {
                     readonly property alias leftAnchor: leftAnchor
 
                     width: column.width
-                    height: isSeparator ? 1 : 28
+                    height: isSeparator ? 1 : Config.systray.menuItemHeight
 
                     Item {
                         id: rightAnchor
@@ -133,17 +149,19 @@ PopupWindow {
 
                     IconImage {
                         anchors.left: parent.left
-                        anchors.leftMargin: 6
+                        anchors.leftMargin: Config.systray.menuIconMargin
                         anchors.verticalCenter: parent.verticalCenter
-                        width: 18
-                        height: 18
+                        width: Config.systray.menuIconSize
+                        height: Config.systray.menuIconSize
+                        mipmap: false
+                        backer.sourceSize: Qt.size(Math.ceil(width * Screen.devicePixelRatio), Math.ceil(height * Screen.devicePixelRatio))
                         visible: !entryItem.isSeparator && entryItem.iconSource !== ""
                         source: entryItem.iconSource
                     }
 
                     Text {
                         anchors.left: parent.left
-                        anchors.leftMargin: entryItem.iconSource !== "" ? 30 : 8
+                        anchors.leftMargin: entryItem.iconSource !== "" ? Config.systray.menuIconMargin + Config.systray.menuIconSize + Config.systray.menuTextIconGap : Config.systray.menuTextMargin
                         anchors.right: submenuArrow.left
                         anchors.rightMargin: 4
                         anchors.verticalCenter: parent.verticalCenter
@@ -166,10 +184,12 @@ PopupWindow {
                     IconImage {
                         id: submenuArrow
                         anchors.right: parent.right
-                        anchors.rightMargin: 6
+                        anchors.rightMargin: Config.systray.submenuArrowMargin
                         anchors.verticalCenter: parent.verticalCenter
-                        width: 18
-                        height: 18
+                        width: Config.systray.menuIconSize
+                        height: Config.systray.menuIconSize
+                        mipmap: false
+                        backer.sourceSize: Qt.size(Math.ceil(width * Screen.devicePixelRatio), Math.ceil(height * Screen.devicePixelRatio))
                         visible: !entryItem.isSeparator && entryItem.modelData.hasChildren
                         source: entryMouse.containsMouse ? Qt.resolvedUrl(`${Quickshell.shellDir}/icons/right-arrow-dark`) : Qt.resolvedUrl(`${Quickshell.shellDir}/icons/right-arrow-light`)
                     }

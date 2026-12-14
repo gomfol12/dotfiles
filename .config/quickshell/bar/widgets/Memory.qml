@@ -11,7 +11,7 @@ BarBox {
     property bool showDetails: false
     property string memoryUsage: "..."
 
-    implicitWidth: memoryBox.implicitWidth + 16
+    implicitWidth: memoryBox.implicitWidth + Config.widget.horizontalPadding * 2
     implicitHeight: memoryBox.implicitHeight
 
     Item {
@@ -25,7 +25,7 @@ BarBox {
             id: memoryText
 
             IconImage {
-                implicitSize: 16
+                implicitSize: Config.widget.iconSize
                 source: Qt.resolvedUrl(`${Quickshell.shellDir}/icons/memory`)
             }
 

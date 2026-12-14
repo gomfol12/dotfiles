@@ -25,8 +25,7 @@ Popup {
         if (!anchorWindow)
             return;
 
-        // centered under the bar.
-        openAt((anchorWindow.width - implicitWidth) / 2, anchorWindow.height + 8);
+        openAt((anchorWindow.width - implicitWidth) / 2);
     }
 
     onWantedChanged: {

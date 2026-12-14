@@ -18,12 +18,12 @@ ColumnLayout {
     property var notification: null
 
     property bool expanded: false
-    property int collapsedSummaryLines: 2
-    property int collapsedBodyLines: 3
-    property int expandedLines: 1000
+    property int collapsedSummaryLines: Config.notifications.collapsedSummaryLines
+    property int collapsedBodyLines: Config.notifications.collapsedBodyLines
+    property int expandedLines: Config.notifications.expandedLines
 
     property color actionColor: Colors.color0
-    property int actionHeight: 24
+    property int actionHeight: Config.notifications.actionHeight
 
     property bool imageLoadable: true
 
@@ -32,14 +32,11 @@ ColumnLayout {
     readonly property bool expandable: bodyText.truncated || summaryText.truncated || expanded
     readonly property int actionCount: notification?.actions.length || 0
 
-    property int iconWidth: 96
-    property int iconHeight: 64
-
     signal actionInvoked
 
     onImageChanged: imageLoadable = true
 
-    spacing: 8
+    spacing: Config.notifications.contentSpacing
 
     FileView {
         id: imageFile
@@ -51,13 +48,13 @@ ColumnLayout {
 
     RowLayout {
         Layout.fillWidth: true
-        spacing: 10
+        spacing: Config.notifications.imageTextSpacing
 
         Item {
             visible: root.imageLoadable && root.image !== ""
             Layout.alignment: Qt.AlignTop
-            Layout.preferredWidth: root.iconWidth
-            Layout.preferredHeight: root.iconHeight
+            Layout.preferredWidth: Config.notifications.imageWidth
+            Layout.preferredHeight: Config.notifications.imageHeight
 
             // Rectangle {
             //     anchors.fill: parent
@@ -81,7 +78,7 @@ ColumnLayout {
 
                 visible: root.imageLoadable && root.hasImage
                 source: root.imageLoadable && (imageFile.path === "" || imageFile.loaded) ? root.image : ""
-                sourceSize: Qt.size(root.iconWidth * 2, root.iconHeight * 2)
+                sourceSize: Qt.size(Config.notifications.imageWidth * 2, Config.notifications.imageHeight * 2)
                 mipmap: true
                 fillMode: Image.PreserveAspectCrop
                 asynchronous: true
@@ -93,7 +90,7 @@ ColumnLayout {
         ColumnLayout {
             Layout.fillWidth: true
             Layout.alignment: Qt.AlignTop
-            spacing: 2
+            spacing: Config.notifications.textSpacing
 
             RowLayout {
                 Layout.fillWidth: true
@@ -115,7 +112,7 @@ ColumnLayout {
                     Layout.alignment: Qt.AlignVCenter
 
                     source: Qt.resolvedUrl(`${Quickshell.shellDir}/icons/arrow-down.svg`)
-                    sourceSize: Qt.size(width * 2, height * 2)
+                    sourceSize: Qt.size(Config.font.size * 2, Config.font.size * 2)
                     fillMode: Image.PreserveAspectFit
                     rotation: root.expanded ? 180 : 0
 
@@ -176,7 +173,7 @@ ColumnLayout {
     Row {
         Layout.fillWidth: true
         visible: root.actionCount > 0
-        spacing: 6
+        spacing: Config.notifications.actionSpacing
 
         Repeater {
             model: root.notification ? root.notification.actions : []
@@ -186,7 +183,7 @@ ColumnLayout {
 
                 required property var modelData
 
-                implicitWidth: actionLabel.implicitWidth + (actionIcon.visible ? 28 : 16)
+                implicitWidth: actionLabel.implicitWidth + (actionIcon.visible ? Config.widget.iconSize + Config.notifications.actionSpacing * 2 : Config.widget.horizontalPadding * 2)
                 height: root.actionHeight
                 color: root.actionColor
 
@@ -194,10 +191,10 @@ ColumnLayout {
                     id: actionIcon
 
                     anchors.left: parent.left
-                    anchors.leftMargin: 6
+                    anchors.leftMargin: Config.notifications.actionSpacing
                     anchors.verticalCenter: parent.verticalCenter
-                    width: 16
-                    height: 16
+                    width: Config.widget.iconSize
+                    height: Config.widget.iconSize
                     source: root.notification.hasActionIcons && Quickshell.hasThemeIcon(actionButton.modelData.identifier) ? Quickshell.iconPath(actionButton.modelData.identifier, true) : ""
                     visible: source !== ""
                 }
@@ -206,7 +203,7 @@ ColumnLayout {
                     id: actionLabel
 
                     anchors.left: actionIcon.visible ? actionIcon.right : parent.left
-                    anchors.leftMargin: actionIcon.visible ? 6 : 8
+                    anchors.leftMargin: actionIcon.visible ? Config.notifications.actionSpacing : Config.widget.horizontalPadding
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
                     color: Colors.foreground

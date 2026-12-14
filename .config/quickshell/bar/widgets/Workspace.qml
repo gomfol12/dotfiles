@@ -32,8 +32,8 @@ Rectangle {
 
     Rectangle {
         visible: root.isOccupied
-        width: 4
-        height: 4
+        width: Config.workspace.occupiedMarkerSize
+        height: Config.workspace.occupiedMarkerSize
         radius: 0
         anchors.top: parent.top
         anchors.right: parent.right

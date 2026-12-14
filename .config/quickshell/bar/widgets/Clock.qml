@@ -12,19 +12,16 @@ BarBox {
 
     required property var panelWindow
 
-    readonly property int popupWidth: 240
-    readonly property int popupHeight: 110
-
     fillColor: Colors.color0
 
-    implicitWidth: clockLabel.implicitWidth + 20
+    implicitWidth: clockLabel.implicitWidth + Config.clock.horizontalPadding * 2
     implicitHeight: clockLabel.implicitHeight
 
     Text {
         id: clockLabel
         anchors.fill: parent
-        anchors.leftMargin: 10
-        anchors.rightMargin: 10
+        anchors.leftMargin: Config.clock.horizontalPadding
+        anchors.rightMargin: Config.clock.horizontalPadding
 
         font.pixelSize: Config.font.size
         font.family: Config.font.family
@@ -38,28 +35,29 @@ BarBox {
         id: clickArea
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
-        onClicked: clockPopup.toggle()
+        onClicked: mouse => {
+            const pos = mapToItem(null, mouse.x, mouse.y);
+            clockPopup.toggleAt(pos.x);
+        }
     }
 
     Popup {
         id: clockPopup
         anchorWindow: root.panelWindow
 
-        anchor.rect.x: root.panelWindow.width - width
-        anchor.rect.y: root.panelWindow.height
-        implicitWidth: root.popupWidth
-        implicitHeight: root.popupHeight
+        implicitWidth: Config.clock.popupWidth
+        implicitHeight: Config.clock.popupHeight
 
         Rectangle {
             anchors.fill: parent
-            border.width: 2
+            border.width: Config.bar.borderWidth
             border.color: Colors.color1
             color: Colors.background
 
             Column {
                 anchors.fill: parent
-                anchors.margins: 12
-                spacing: 6
+                anchors.margins: Config.clock.popupPadding
+                spacing: Config.clock.popupSpacing
 
                 Text {
                     color: Colors.foreground

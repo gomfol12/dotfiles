@@ -16,7 +16,7 @@ Item {
 
     Row {
         id: workspacesRow
-        spacing: 0
+        spacing: Config.workspace.spacing
 
         Repeater {
             id: workspaces

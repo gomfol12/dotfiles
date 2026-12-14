@@ -21,6 +21,104 @@ Singleton {
         readonly property int height: boxHeight + boxMargin * 2
     }
 
+    readonly property var popup: QtObject {
+        property int barGap: 4
+        property int edgeMargin: 2
+    }
+
+    readonly property var widget: QtObject {
+        property int horizontalPadding: 6
+        property int iconSize: 16
+    }
+
+    readonly property var clock: QtObject {
+        property int horizontalPadding: 10
+        property int popupWidth: 240
+        property int popupHeight: 110
+        property int popupPadding: 12
+        property int popupSpacing: 6
+    }
+
+    readonly property var notifications: QtObject {
+        property int historyWidth: 360
+        property int historyMargin: 12
+        property int historyMinHeight: 120
+        property int historySpacing: 8
+        property int historyListSpacing: 6
+        property int entryPadding: 10
+        property int collapsedBodyLines: 3
+
+        property int toastWidth: 360
+        property int toastPadding: 12
+        property int toastSpacing: 8
+        property int collapsedSummaryLines: 2
+        property int collapsedToastBodyLines: 3
+        property int expandedLines: 1000
+        property int imageWidth: 96
+        property int imageHeight: 64
+        property int actionHeight: 24
+        property int contentSpacing: 8
+        property int imageTextSpacing: 10
+        property int textSpacing: 2
+        property int actionSpacing: 6
+        property int scrollbarWidth: 6
+        property int scrollbarThumbWidth: 4
+        property int scrollbarThumbHeight: 24
+        readonly property int toastLineHeight: root.font.size + 4
+    }
+
+    readonly property var systray: QtObject {
+        property int iconSize: 20
+        property int iconSpacing: 4
+        property int itemPadding: 4
+        property int tooltipHorizontalPadding: 8
+        property int tooltipVerticalPadding: 4
+        property int menuWidth: 220
+        property int menuPadding: 4
+        property int menuSpacing: 2
+        property int menuItemHeight: 28
+        property int menuIconSize: 18
+        property int menuIconMargin: 6
+        property int menuTextIconGap: 6
+        property int menuTextMargin: 8
+        property int submenuArrowMargin: 6
+        property int menuExtraHeight: 8
+    }
+
+    readonly property var audio: QtObject {
+        property int microphoneIconSize: 14
+        property int devicePickerWidth: 220
+        property int devicePickerExtraHeight: 8
+        property int devicePickerPadding: 4
+        property int devicePickerSpacing: 2
+        property int devicePickerItemHeight: 26
+        property int devicePickerIndicatorWidth: 3
+        property int devicePickerIndicatorHeight: 16
+        property int devicePickerIndicatorMargin: 2
+        property int devicePickerTextMargin: 6
+    }
+
+    readonly property var network: QtObject {
+        property int iconSize: 14
+    }
+
+    readonly property var title: QtObject {
+        property int contentMargin: 2
+        property int tabSpacing: 3
+        property int minTabWidth: 90
+    }
+
+    readonly property var workspace: QtObject {
+        property int occupiedMarkerSize: 4
+        property int spacing: 0
+    }
+
+    function popupLeftForCursor(cursorX: real, popupWidth: real, screenWidth: real): real {
+        const maxX = Math.max(0, screenWidth - popupWidth - root.popup.edgeMargin);
+        const minX = Math.min(root.popup.edgeMargin, maxX);
+        return Math.max(minX, Math.min(cursorX, maxX));
+    }
+
     property var system: QtObject {
         property string primaryMonitor: Quickshell.env("PRIMARY")
         property string hostname: ""

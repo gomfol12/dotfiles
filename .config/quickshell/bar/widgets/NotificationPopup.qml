@@ -9,16 +9,9 @@ BarBox {
 
     required property var panelWindow
 
-    readonly property int toastWidth: 360
-    readonly property int toastPadding: 12
-    readonly property int toastLineHeight: Config.font.size + 4
-    readonly property int toastSpacing: 8
-    readonly property int collapsedSummaryLines: 2
-    readonly property int collapsedBodyLines: 3
+    readonly property int availableHeight: root.panelWindow.screen.height - root.panelWindow.height - Config.popup.barGap * 2
 
-    readonly property int availableHeight: root.panelWindow.screen.height - root.panelWindow.height - 24
-
-    readonly property int expandedLines: Math.max(6, Math.floor((root.availableHeight - root.toastPadding * 2 - root.toastLineHeight * 4 - root.toastSpacing * 4) / root.toastLineHeight))
+    readonly property int expandedLines: Math.max(6, Math.floor((root.availableHeight - Config.notifications.toastPadding * 2 - Config.notifications.toastLineHeight * 4 - Config.notifications.toastSpacing * 4) / Config.notifications.toastLineHeight))
 
     property int layoutRevision: 0
 
@@ -54,20 +47,20 @@ BarBox {
 
     function toastY(index): int {
         root.layoutRevision; // dep: re-evaluate when any height changes
-        let y = root.panelWindow.height + 8;
+        let y = root.panelWindow.height + Config.popup.barGap;
         for (let current = 0; current < index && current < toastModel.count; current++)
-            y += toastModel.get(current).measuredHeight + root.toastSpacing;
+            y += toastModel.get(current).measuredHeight + Config.notifications.toastSpacing;
         return y;
     }
 
     function fitToasts(): void {
         let total = 0;
         for (let index = 0; index < toastModel.count; index++)
-            total += toastModel.get(index).measuredHeight + root.toastSpacing;
-        total -= root.toastSpacing;
+            total += toastModel.get(index).measuredHeight + Config.notifications.toastSpacing;
+        total -= Config.notifications.toastSpacing;
 
         while (toastModel.count > 1 && total > root.availableHeight) {
-            total -= toastModel.get(0).measuredHeight + root.toastSpacing;
+            total -= toastModel.get(0).measuredHeight + Config.notifications.toastSpacing;
             toastModel.remove(0);
         }
     }
@@ -127,7 +120,7 @@ BarBox {
 
             property alias expanded: card.expanded
             readonly property var notification: root.notificationFor(notificationId)
-            readonly property int cardHeight: card.implicitHeight + root.toastPadding * 2
+            readonly property int cardHeight: card.implicitHeight + Config.notifications.toastPadding * 2
 
             onCardHeightChanged: root.reportHeight(index, cardHeight)
             onCountChanged: updateTimer()
@@ -146,9 +139,9 @@ BarBox {
                 grabFocus: false
 
                 anchor.window: root.panelWindow
-                anchor.rect.x: root.panelWindow.width - width - 12
+                anchor.rect.x: Config.popupLeftForCursor(root.panelWindow.width - implicitWidth - Config.popup.edgeMargin, implicitWidth, root.panelWindow.width)
                 anchor.rect.y: root.toastY(toastItem.index)
-                implicitWidth: root.toastWidth
+                implicitWidth: Config.notifications.toastWidth
                 implicitHeight: toastItem.cardHeight
 
                 Rectangle {
@@ -162,6 +155,7 @@ BarBox {
 
                         anchors.fill: parent
                         hoverEnabled: true
+                        acceptedButtons: Qt.RightButton
                         cursorShape: Qt.PointingHandCursor
                         onContainsMouseChanged: toastItem.updateTimer()
                         onClicked: toastModel.remove(toastItem.index)
@@ -173,7 +167,7 @@ BarBox {
                         anchors.top: parent.top
                         anchors.left: parent.left
                         anchors.right: parent.right
-                        anchors.margins: root.toastPadding
+                        anchors.margins: Config.notifications.toastPadding
 
                         appName: toastItem.appName
                         titleSuffix: toastItem.count > 1 ? " (" + toastItem.count + ")" : ""
@@ -182,11 +176,11 @@ BarBox {
                         image: toastItem.image
                         notification: toastItem.notification
 
-                        collapsedSummaryLines: root.collapsedSummaryLines
-                        collapsedBodyLines: root.collapsedBodyLines
+                        collapsedSummaryLines: Config.notifications.collapsedSummaryLines
+                        collapsedBodyLines: Config.notifications.collapsedToastBodyLines
                         expandedLines: root.expandedLines
                         actionColor: Colors.color0
-                        actionHeight: root.toastLineHeight
+                        actionHeight: Config.notifications.toastLineHeight
 
                         onActionInvoked: toastModel.remove(toastItem.index)
                     }

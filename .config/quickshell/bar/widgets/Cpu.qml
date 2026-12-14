@@ -23,7 +23,7 @@ BarBox {
     property real prevSteal: 0
     property bool hasPreviousSample: false
 
-    implicitWidth: cpuBox.implicitWidth + 16
+    implicitWidth: cpuBox.implicitWidth + Config.widget.horizontalPadding * 2
     implicitHeight: cpuBox.implicitHeight
 
     Item {
@@ -37,7 +37,7 @@ BarBox {
             id: cpuText
 
             IconImage {
-                implicitSize: 16
+                implicitSize: Config.widget.iconSize
                 source: Qt.resolvedUrl(`${Quickshell.shellDir}/icons/cpu`)
             }
 

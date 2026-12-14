@@ -12,7 +12,7 @@ BarBox {
 
     required property var panelWindow
 
-    implicitWidth: row.implicitWidth + 16
+    implicitWidth: row.implicitWidth + Config.widget.horizontalPadding * 2
     implicitHeight: row.implicitHeight
 
     RowLayout {
@@ -29,7 +29,7 @@ BarBox {
                 anchors.fill: parent
 
                 IconImage {
-                    implicitSize: 16
+                    implicitSize: Config.widget.iconSize
                     source: Qt.resolvedUrl(`${Quickshell.shellDir}/icons/${Audio.volumeIconName()}`)
                 }
 
@@ -46,7 +46,7 @@ BarBox {
                 onClicked: mouse => {
                     if (mouse.button === Qt.LeftButton) {
                         const pos = mapToItem(null, mouse.x, mouse.y);
-                        sinkPicker.toggleAt(pos.x, pos.y + 15);
+                        sinkPicker.toggleAt(pos.x);
                     } else if (mouse.button === Qt.RightButton) {
                         Audio.toggleMute();
                     }
@@ -59,7 +59,7 @@ BarBox {
         }
 
         IconImage {
-            implicitSize: 14
+            implicitSize: Config.audio.microphoneIconSize
             source: Qt.resolvedUrl(`${Quickshell.shellDir}/icons/${Audio.micIconName()}`)
 
             MouseArea {
@@ -69,7 +69,7 @@ BarBox {
                 onClicked: mouse => {
                     if (mouse.button === Qt.LeftButton) {
                         const pos = mapToItem(null, mouse.x, mouse.y);
-                        sourcePicker.toggleAt(pos.x, pos.y + 15);
+                        sourcePicker.toggleAt(pos.x);
                     } else if (mouse.button === Qt.RightButton) {
                         Audio.toggleMicMute();
                     }
@@ -84,7 +84,7 @@ BarBox {
         anchorWindow: root.panelWindow
         deviceType: "sink"
 
-        implicitWidth: 220
+        implicitWidth: Config.audio.devicePickerWidth
     }
 
     DevicePicker {
@@ -93,6 +93,6 @@ BarBox {
         anchorWindow: root.panelWindow
         deviceType: "source"
 
-        implicitWidth: 220
+        implicitWidth: Config.audio.devicePickerWidth
     }
 }

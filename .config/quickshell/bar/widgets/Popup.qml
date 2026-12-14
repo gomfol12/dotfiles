@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Hyprland
+import qs.services
 
 PopupWindow {
     id: root
@@ -13,14 +14,14 @@ PopupWindow {
 
     default property alias content: contentItem.data
 
-    function open(): void {
+    function openAt(cursorX: real): void {
+        anchor.rect.x = Config.popupLeftForCursor(cursorX, implicitWidth, anchorWindow.width);
+        anchor.rect.y = anchorWindow.height + Config.popup.barGap;
         popupOpen = true;
     }
 
-    function openAt(x: real, y: real): void {
-        anchor.rect.x = x;
-        anchor.rect.y = y;
-        popupOpen = true;
+    function open(): void {
+        openAt((anchorWindow.width - implicitWidth) / 2);
     }
 
     function close(): void {
@@ -28,14 +29,14 @@ PopupWindow {
     }
 
     function toggle(): void {
-        popupOpen ? close() : open();
+        toggleAt((anchorWindow.width - implicitWidth) / 2);
     }
 
-    function toggleAt(x: real, y: real): void {
+    function toggleAt(cursorX: real): void {
         if (popupOpen) {
             close();
         } else {
-            openAt(x, y);
+            openAt(cursorX);
         }
     }
 

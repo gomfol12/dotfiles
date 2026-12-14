@@ -15,7 +15,7 @@ BarBox {
 
     implicitWidth: trayRow.implicitWidth + Config.bar.boxMargin * 2
 
-    function openMenu(item, anchorItem) {
+    function openMenu(item, anchorItem, cursorX) {
         if (activeItem === item) {
             closeMenu();
             return;
@@ -23,13 +23,13 @@ BarBox {
         closeMenu();
         activeItem = item;
 
-        const iconPos = anchorItem.mapToItem(null, 0, 0);
-        const growRight = iconPos.x < (panelWindow.width / 2);
+        const growRight = cursorX < (panelWindow.width / 2);
 
         Qt.callLater(() => {
             activeMenu = menuComponent.createObject(root, {
                 menuHandle: item.menu,
                 anchorItem: anchorItem,
+                cursorX: cursorX,
                 placement: "below",
                 side: growRight ? "right" : "left"
             });
@@ -48,6 +48,7 @@ BarBox {
     Component {
         id: menuComponent
         TraySubmenu {
+            anchorWindow: root.panelWindow
             rootClose: root.closeMenu
         }
     }
@@ -55,7 +56,7 @@ BarBox {
     Row {
         id: trayRow
         anchors.centerIn: parent
-        spacing: 4
+        spacing: Config.systray.iconSpacing
 
         Repeater {
             model: Tray.SystemTray.items
@@ -66,15 +67,17 @@ BarBox {
                 required property var modelData
 
                 property bool showTooltip: false
+                property real hoverCursorX: 0
 
-                width: 24
+                width: Config.systray.iconSize + Config.systray.itemPadding
                 height: Config.bar.boxHeight
 
                 IconImage {
                     anchors.centerIn: parent
-                    width: 20
-                    height: 20
-                    mipmap: true
+                    width: Config.systray.iconSize
+                    height: Config.systray.iconSize
+                    mipmap: false
+                    backer.sourceSize: Qt.size(Math.ceil(width * Screen.devicePixelRatio), Math.ceil(height * Screen.devicePixelRatio))
                     source: {
                         const icon = trayItem.modelData.icon;
                         if (typeof icon !== "string" || icon === "")
@@ -90,17 +93,20 @@ BarBox {
                     cursorShape: Qt.PointingHandCursor
                     acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
                     onClicked: mouse => {
-                        if (mouse.button === Qt.LeftButton) {
+                        if (mouse.button === Qt.RightButton) {
                             trayItem.modelData.activate();
                         } else if (mouse.button === Qt.MiddleButton) {
                             trayItem.modelData.secondaryActivate();
-                        } else if (mouse.button === Qt.RightButton && trayItem.modelData.hasMenu) {
-                            root.openMenu(trayItem.modelData, trayItem);
+                        } else if (mouse.button === Qt.LeftButton && trayItem.modelData.hasMenu) {
+                            const pos = trayMouse.mapToItem(null, mouse.x, mouse.y);
+                            root.openMenu(trayItem.modelData, trayItem, pos.x);
                         }
                     }
 
                     onContainsMouseChanged: {
                         if (containsMouse) {
+                            const pos = trayMouse.mapToItem(null, trayMouse.mouseX, trayMouse.mouseY);
+                            trayItem.hoverCursorX = pos.x;
                             tooltipDelay.restart();
                         } else {
                             tooltipDelay.stop();
@@ -117,13 +123,13 @@ BarBox {
 
                 PopupWindow {
                     id: trayTooltip
-                    anchor.item: trayItem
-                    anchor.edges: Edges.Bottom | Edges.Left
-                    anchor.gravity: Edges.Bottom | Edges.Left
+                    anchor.window: root.panelWindow
+                    anchor.rect.x: Config.popupLeftForCursor(trayItem.hoverCursorX, implicitWidth, root.panelWindow.width)
+                    anchor.rect.y: root.panelWindow.height + Config.popup.barGap
                     visible: trayItem.showTooltip
                     color: "transparent"
-                    implicitWidth: ttText.implicitWidth + 16
-                    implicitHeight: ttText.implicitHeight + 8
+                    implicitWidth: ttText.implicitWidth + Config.systray.tooltipHorizontalPadding * 2
+                    implicitHeight: ttText.implicitHeight + Config.systray.tooltipVerticalPadding * 2
 
                     Rectangle {
                         anchors.fill: parent

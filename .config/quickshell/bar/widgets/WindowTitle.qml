@@ -13,10 +13,6 @@ BarBox {
     readonly property var monitor: Hypr.monitorFor(panelWindow.screen)
     readonly property bool monitorFocused: !!(monitor && monitor.focused)
 
-    readonly property int contentMargin: 2
-    readonly property int tabSpacing: 3
-    readonly property int minTabWidth: 90
-
     TextMetrics {
         id: badgeMetrics
 
@@ -60,8 +56,8 @@ BarBox {
     }
 
     // how many tabs fit and reserve space for the "+N" badge
-    readonly property int fitAll: Math.floor((width - contentMargin * 2 + tabSpacing) / (minTabWidth + tabSpacing))
-    readonly property int maxTabs: windows.length <= fitAll ? windows.length : Math.max(1, Math.floor((width - contentMargin * 2 - badgeWidth + tabSpacing) / (minTabWidth + tabSpacing)))
+    readonly property int fitAll: Math.floor((width - Config.title.contentMargin * 2 + Config.title.tabSpacing) / (Config.title.minTabWidth + Config.title.tabSpacing))
+    readonly property int maxTabs: windows.length <= fitAll ? windows.length : Math.max(1, Math.floor((width - Config.title.contentMargin * 2 - badgeWidth + Config.title.tabSpacing) / (Config.title.minTabWidth + Config.title.tabSpacing)))
 
     readonly property var shownWindows: {
         const focusedIdx = Math.max(0, windows.findIndex(t => isFocused(t)));
@@ -81,10 +77,10 @@ BarBox {
         id: row
 
         anchors.fill: parent
-        anchors.leftMargin: root.contentMargin
-        anchors.rightMargin: root.contentMargin
+        anchors.leftMargin: Config.title.contentMargin
+        anchors.rightMargin: Config.title.contentMargin
 
-        spacing: root.tabSpacing
+        spacing: Config.title.tabSpacing
 
         Repeater {
             model: root.shownWindows
@@ -104,8 +100,8 @@ BarBox {
 
                 Text {
                     anchors.fill: parent
-                    anchors.leftMargin: root.contentMargin
-                    anchors.rightMargin: root.contentMargin
+                    anchors.leftMargin: Config.title.contentMargin
+                    anchors.rightMargin: Config.title.contentMargin
                     verticalAlignment: Text.AlignVCenter
 
                     font.pixelSize: Config.font.size

@@ -13,8 +13,8 @@ Popup {
 
     readonly property bool isSink: deviceType === "sink"
 
-    implicitWidth: 220
-    implicitHeight: list.implicitHeight + 8
+    implicitWidth: Config.audio.devicePickerWidth
+    implicitHeight: list.implicitHeight + Config.audio.devicePickerExtraHeight
 
     function selectDevice(node): void {
         if (root.isSink)
@@ -30,14 +30,14 @@ Popup {
 
         color: Colors.background
         border.color: Colors.color1
-        border.width: 2
+        border.width: Config.bar.borderWidth
 
         Column {
             id: list
 
             anchors.fill: parent
-            anchors.margins: 4
-            spacing: 2
+            anchors.margins: Config.audio.devicePickerPadding
+            spacing: Config.audio.devicePickerSpacing
 
             Repeater {
                 model: Pipewire.nodes.values.filter(n => {
@@ -54,7 +54,7 @@ Popup {
                     readonly property bool selected: root.isSink ? modelData === Audio.sink : modelData === Audio.source
 
                     width: list.width
-                    height: 26
+                    height: Config.audio.devicePickerItemHeight
 
                     Rectangle {
                         anchors.fill: parent
@@ -63,11 +63,11 @@ Popup {
                     }
 
                     Rectangle {
-                        width: 3
-                        height: 16
+                        width: Config.audio.devicePickerIndicatorWidth
+                        height: Config.audio.devicePickerIndicatorHeight
 
                         anchors.left: parent.left
-                        anchors.leftMargin: 2
+                        anchors.leftMargin: Config.audio.devicePickerIndicatorMargin
                         anchors.verticalCenter: parent.verticalCenter
 
                         color: entry.selected ? Colors.color2 : "transparent"
@@ -75,9 +75,9 @@ Popup {
 
                     Text {
                         anchors.left: parent.left
-                        anchors.leftMargin: 6
+                        anchors.leftMargin: Config.audio.devicePickerTextMargin
                         anchors.right: parent.right
-                        anchors.rightMargin: 6
+                        anchors.rightMargin: Config.audio.devicePickerTextMargin
                         anchors.verticalCenter: parent.verticalCenter
 
                         color: mouse.containsMouse ? Colors.background : Colors.foreground
