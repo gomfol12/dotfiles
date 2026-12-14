@@ -217,9 +217,13 @@ Singleton {
                 if (!name || root.isIgnoredMonitor(name))
                     return;
 
+                const alreadyPresent = root.liveMonitor(name) !== null;
+                Hyprland.refreshMonitors();
+                if (alreadyPresent)
+                    return;
+
                 root.pendingMonitor = name;
                 root.pendingDescription = parts[2] ?? "";
-                Hyprland.refreshMonitors();
                 return;
             }
 
