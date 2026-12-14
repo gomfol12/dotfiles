@@ -78,6 +78,7 @@ Singleton {
         property int menuSpacing: 2
         property int menuItemHeight: 28
         property int menuIconSize: 18
+        property int menuIndicatorSize: 14
         property int menuIconMargin: 6
         property int menuTextIconGap: 6
         property int menuTextMargin: 8

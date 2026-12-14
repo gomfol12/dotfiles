@@ -117,6 +117,10 @@ PopupWindow {
                     required property var modelData
                     readonly property string iconSource: level.resolveIcon(modelData.icon)
                     readonly property bool isSeparator: modelData.isSeparator
+                    readonly property bool hasButton: modelData.buttonType !== QsMenuButtonType.None
+                    readonly property bool isChecked: modelData.checkState === Qt.Checked
+                    readonly property bool isPartiallyChecked: modelData.checkState === Qt.PartiallyChecked
+                    readonly property color indicatorColor: !modelData.enabled ? Colors.color8 : entryMouse.containsMouse ? Colors.background : Colors.foreground
                     readonly property alias rightAnchor: rightAnchor
                     readonly property alias leftAnchor: leftAnchor
 
@@ -147,9 +151,40 @@ PopupWindow {
                         color: Colors.color1
                     }
 
-                    IconImage {
+                    Rectangle {
                         anchors.left: parent.left
                         anchors.leftMargin: Config.systray.menuIconMargin
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: Config.systray.menuIndicatorSize
+                        height: Config.systray.menuIndicatorSize
+                        radius: entryItem.modelData.buttonType === QsMenuButtonType.RadioButton ? width / 2 : 0
+                        color: "transparent"
+                        border.width: 1
+                        border.color: entryItem.indicatorColor
+                        visible: !entryItem.isSeparator && entryItem.hasButton
+
+                        Text {
+                            anchors.centerIn: parent
+                            visible: entryItem.modelData.buttonType === QsMenuButtonType.CheckBox && (entryItem.isChecked || entryItem.isPartiallyChecked)
+                            color: entryItem.indicatorColor
+                            font.pixelSize: Config.systray.menuIndicatorSize
+                            font.bold: true
+                            text: entryItem.isPartiallyChecked ? "-" : "✓"
+                        }
+
+                        Rectangle {
+                            anchors.centerIn: parent
+                            width: Config.systray.menuIndicatorSize * 0.45
+                            height: width
+                            radius: width / 2
+                            color: entryItem.indicatorColor
+                            visible: entryItem.modelData.buttonType === QsMenuButtonType.RadioButton && entryItem.isChecked
+                        }
+                    }
+
+                    IconImage {
+                        anchors.left: parent.left
+                        anchors.leftMargin: entryItem.hasButton ? Config.systray.menuIconMargin + Config.systray.menuIconSize + Config.systray.menuTextIconGap : Config.systray.menuIconMargin
                         anchors.verticalCenter: parent.verticalCenter
                         width: Config.systray.menuIconSize
                         height: Config.systray.menuIconSize
@@ -161,7 +196,7 @@ PopupWindow {
 
                     Text {
                         anchors.left: parent.left
-                        anchors.leftMargin: entryItem.iconSource !== "" ? Config.systray.menuIconMargin + Config.systray.menuIconSize + Config.systray.menuTextIconGap : Config.systray.menuTextMargin
+                        anchors.leftMargin: entryItem.hasButton ? Config.systray.menuIconMargin + Config.systray.menuIconSize + Config.systray.menuTextIconGap + (entryItem.iconSource !== "" ? Config.systray.menuIconSize + Config.systray.menuTextIconGap : 0) : entryItem.iconSource !== "" ? Config.systray.menuIconMargin + Config.systray.menuIconSize + Config.systray.menuTextIconGap : Config.systray.menuTextMargin
                         anchors.right: submenuArrow.left
                         anchors.rightMargin: 4
                         anchors.verticalCenter: parent.verticalCenter
