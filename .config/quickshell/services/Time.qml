@@ -8,7 +8,9 @@ Singleton {
     id: root
 
     readonly property string time: {
-        Qt.formatDateTime(clock.date, "ddd dd MMMM, hh:mm");
+        const date = clock.date;
+        const localizedDate = new Date(date.getFullYear(), date.getMonth(), date.getDate(), date.getHours(), date.getMinutes());
+        return localizedDate.toLocaleString(Qt.locale(), "ddd d MMMM, HH:mm").replace(/^(\S+)\./, "$1");
     }
 
     SystemClock {

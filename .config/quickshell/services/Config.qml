@@ -33,10 +33,22 @@ Singleton {
 
     readonly property var clock: QtObject {
         property int horizontalPadding: 10
-        property int popupWidth: 240
-        property int popupHeight: 110
+        property int popupWidth: 284
+        property int popupHeight: 300
         property int popupPadding: 12
         property int popupSpacing: 6
+        property int calendarContentSpacing: 5
+        property int calendarHeaderSpacing: 4
+        property int calendarGridSpacing: 4
+        property int calendarNavigationButtonSize: 30
+        property int calendarNavigationFontOffset: 4
+        property int calendarCellWidth: 32
+        property int calendarCellHeight: 30
+        property int calendarCellRadius: 8
+        property int calendarWeekdayFontOffset: -2
+        property int calendarDayFontOffset: -1
+        property int calendarWheelThreshold: 120
+        property real calendarWheelPixelScale: 3
     }
 
     readonly property var notifications: QtObject {
@@ -88,6 +100,10 @@ Singleton {
 
     readonly property var audio: QtObject {
         property int microphoneIconSize: 14
+        property int scrollWheelDelta: 120
+        property real scrollVolumeStep: 0.01
+        property int mouseScrollDirection: 1
+        property int touchpadScrollDirection: -1
         property int devicePickerWidth: 220
         property int devicePickerExtraHeight: 8
         property int devicePickerPadding: 4

@@ -59,8 +59,11 @@ BarBox {
 
                 onWheel: wheel => {
                     const isMouseWheel = point.device.deviceType === PointerDevice.Mouse;
-                    const direction = isMouseWheel ? 1 : -1;
-                    const delta = (wheel.angleDelta.y / 120) * 0.05 * direction;
+                    const direction = isMouseWheel
+                        ? Config.audio.mouseScrollDirection
+                        : Config.audio.touchpadScrollDirection;
+                    const delta = (wheel.angleDelta.y / Config.audio.scrollWheelDelta)
+                        * Config.audio.scrollVolumeStep * direction;
                     Audio.setVolume(Math.max(0, Math.min(1, Audio.volume - delta)));
                 }
             }
